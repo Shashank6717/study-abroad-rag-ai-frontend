@@ -8,9 +8,10 @@ interface ChatRowProps {
   chat: { id: string; title: string };
   onClick: () => void;
   refreshChats: () => void;
+  active?: boolean;
 }
 
-export default function ChatRow({ chat, onClick, refreshChats }: ChatRowProps) {
+export default function ChatRow({ chat, onClick, refreshChats, active = false }: ChatRowProps) {
   const [editing, setEditing] = useState(false);
   const [newTitle, setNewTitle] = useState(chat.title);
 
@@ -44,7 +45,11 @@ export default function ChatRow({ chat, onClick, refreshChats }: ChatRowProps) {
   return (
     <div
       onClick={!editing ? onClick : undefined}
-      className="group flex items-center justify-between p-2 rounded-lg hover:bg-white/5 cursor-pointer text-sm text-gray-300 transition-colors"
+      className={`group flex items-center justify-between p-2 rounded-lg cursor-pointer text-sm transition-colors border ${
+        active
+          ? "bg-white/10 border-white/15 text-white"
+          : "bg-transparent border-transparent text-gray-300 hover:bg-white/5 hover:border-white/10"
+      }`}
     >
       {/* Left Side */}
       <div className="flex-1 truncate">

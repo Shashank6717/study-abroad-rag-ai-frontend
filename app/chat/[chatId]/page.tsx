@@ -29,6 +29,7 @@ export default function ChatPage() {
   >([]);
   const [question, setQuestion] = useState("");
   const [loading, setLoading] = useState(false);
+  const lastAnimatedContentRef = useRef<string | null>(null);
 
   const startListening = () => {
     if ("webkitSpeechRecognition" in window || "SpeechRecognition" in window) {
@@ -151,14 +152,32 @@ export default function ChatPage() {
       }
 
       // Reload messages from database to ensure consistency
+      lastAnimatedContentRef.current = res.answer || null;
       const messagesRes = await apiRequest(`/api/chat/messages/${chatId}`);
       if (messagesRes.messages) {
-        setMessages(messagesRes.messages);
+        const normalized = messagesRes.messages.map((msg: any) => ({
+          role: msg.role || "assistant",
+          content: msg.content || "",
+        }));
+        if (lastAnimatedContentRef.current) {
+          let animated = false;
+          const withStreaming = [...normalized].reverse().map((msg) => {
+            if (!animated && msg.role === "assistant" && msg.content === lastAnimatedContentRef.current) {
+              animated = true;
+              return { ...msg, animate: true };
+            }
+            return msg;
+          }).reverse();
+          setMessages(withStreaming);
+          lastAnimatedContentRef.current = null;
+        } else {
+          setMessages(normalized);
+        }
       } else {
         // Fallback: add to local state if reload fails
         setMessages((prev) => [
-            ...prev, 
-             { role: "assistant", content: res.answer, animate: true },
+          ...prev,
+          { role: "assistant", content: res.answer, animate: true },
         ]);
       }
 
@@ -209,22 +228,23 @@ export default function ChatPage() {
             </button>
         </div>
         <div className="absolute top-4 right-4 z-10">
-            <button 
-                onClick={() => router.push("/")}
-                className="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-gray-400 hover:text-white transition-colors"
-                title="Back to Home"
-            >
-                <Home size={20} />
-            </button>
+          <button
+            onClick={() => router.push("/")}
+            className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs text-white/70 hover:text-white hover:border-white/20 transition-colors"
+            title="Back to Home"
+          >
+            <Home size={14} />
+            Home
+          </button>
         </div>
         <ChatWindow messages={messages} loading={loading} />
 
         {/* Input Area */}
         <div className="p-4 md:p-6 bg-gradient-to-t from-[#0b0b0b] via-[#0b0b0b] to-transparent">
           <div className="max-w-3xl mx-auto relative">
-            <div className="bg-[#1e1e1e] border border-white/10 rounded-2xl flex items-end gap-2 shadow-2xl p-2 transition-colors focus-within:border-white/20 focus-within:bg-[#252525]">
+            <div className="bg-white/[0.04] border border-white/10 rounded-2xl flex items-end gap-2 shadow-[0_30px_70px_-50px_rgba(0,0,0,0.9)] p-2 transition-colors focus-within:border-white/20">
               <textarea
-                className="flex-1 bg-transparent outline-none px-4 py-3 text-white placeholder-gray-500 resize-none max-h-32 min-h-[52px]"
+                className="flex-1 bg-transparent outline-none px-4 py-3 text-white placeholder-white/40 resize-none max-h-32 min-h-[52px]"
                 placeholder="Ask a follow-up question..."
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
@@ -241,8 +261,8 @@ export default function ChatPage() {
                 onClick={startListening}
                 className={`p-3 rounded-xl transition-all mb-0.5 ${
                   isListening 
-                    ? "bg-red-500/20 text-red-500 hover:bg-red-500/30 animate-pulse" 
-                    : "bg-white/10 hover:bg-white/20 text-white"
+                    ? "bg-red-500/20 text-red-400 hover:bg-red-500/30" 
+                    : "bg-white/10 hover:bg-white/20 text-white/80"
                 }`}
                 title="Voice Input"
               >
@@ -258,7 +278,7 @@ export default function ChatPage() {
               </button>
             </div>
             <div className="text-center mt-2">
-                <p className="text-xs text-gray-500">AI can make mistakes. Check important info.</p>
+                <p className="text-xs text-white/40">AI can make mistakes. Check important info.</p>
             </div>
           </div>
         </div>

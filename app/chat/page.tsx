@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -105,30 +105,34 @@ function ChatContent() {
 
   return (
     <div className="flex h-screen bg-[#0b0b0b] text-white">
-      <Sidebar 
-        chats={chats} 
-        currentChatId={null} 
-        setChats={setChats} 
+      <Sidebar
+        chats={chats}
+        currentChatId={null}
+        setChats={setChats}
         loading={chatsLoading}
         mobileOpen={mobileMenuOpen}
         setMobileOpen={setMobileMenuOpen}
       />
-      
-      <div className="flex-1 flex flex-col items-center justify-center p-4 text-center space-y-6 relative">
+
+      <div className="flex-1 flex flex-col items-center justify-center p-6 text-center relative">
         {/* Mobile Menu Button */}
         <div className="absolute top-4 left-4 md:hidden z-10">
-            <button 
-                onClick={() => setMobileMenuOpen(true)}
-                className="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-gray-400 hover:text-white transition-colors"
-            >
-                <Menu size={20} />
-            </button>
+          <button
+            onClick={() => setMobileMenuOpen(true)}
+            className="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-gray-400 hover:text-white transition-colors"
+          >
+            <Menu size={20} />
+          </button>
         </div>
 
-  <div className="absolute top-4 right-4 py-4 p-9
-  " onClick={() => router.push("/")}>
-    <Home />
-  </div>
+        <button
+          className="absolute top-4 right-4 inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs text-white/70 hover:text-white hover:border-white/20 transition-colors"
+          onClick={() => router.push("/")}
+        >
+          <Home size={14} />
+          Home
+        </button>
+
         {creating ? (
           <div className="flex flex-col items-center gap-4 text-muted-foreground">
             <Loader2 className="w-10 h-10 animate-spin text-primary" />
@@ -136,49 +140,69 @@ function ChatContent() {
           </div>
         ) : (
           <>
-            <div className="p-6 rounded-full bg-white/5 border border-white/10 mb-4">
-              <MessageSquarePlus className="w-12 h-12 text-primary" />
-            </div>
-            <h1 className="text-2xl font-bold">How can I help you today?</h1>
-            
-            <div className="w-full max-w-2xl mt-8">
-                <form onSubmit={handleSubmit} className="relative">
-                    <input 
-                        type="text" 
-                        value={question}
-                        onChange={(e) => setQuestion(e.target.value)}
-                        placeholder="Ask anything about studying abroad..."
-                        className="w-full bg-[#1e1e1e] border border-white/10 rounded-2xl py-4 pl-6 pr-12 text-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary/50 shadow-xl"
-                        autoFocus
-                    />
-                    <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
-                        <button
-                            type="button"
-                            onClick={startListening}
-                            className={`p-2 rounded-lg transition-colors ${
-                                isListening 
-                                    ? "bg-red-500/20 text-red-500 hover:bg-red-500/30 animate-pulse" 
-                                    : "bg-white/10 hover:bg-white/20 text-white"
-                            }`}
-                            title="Voice Input"
-                        >
-                            {isListening ? <MicOff size={20} /> : <Mic size={20} />}
-                        </button>
-                        <button 
-                            type="submit"
-                            disabled={!question.trim() || creating}
-                            className="p-2 bg-white/10 hover:bg-white/20 rounded-lg text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-                        >
-                            <Send size={20} />
-                        </button>
-                    </div>
-                </form>
-            </div>
+            <div className="w-full max-w-3xl">
+              <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-8 md:p-10 shadow-[0_40px_80px_-60px_rgba(0,0,0,0.9)]">
+                <div className="mx-auto mb-6 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/5">
+                  <MessageSquarePlus className="h-6 w-6 text-primary" />
+                </div>
+                <h1 className="text-2xl md:text-3xl font-semibold">How can I help you today?</h1>
+                <p className="mt-2 text-sm md:text-base text-white/60">
+                  Ask about universities, visas, scholarships, or timelines. We will guide you with verified sources.
+                </p>
 
-            <div className="flex gap-2 text-sm text-gray-500 mt-4">
-                <span className="px-3 py-1 bg-white/5 rounded-full border border-white/5 hover:bg-white/10 cursor-pointer transition-colors" onClick={() => setQuestion("Top universities in USA for CS")}>🇺🇸 USA CS Programs</span>
-                <span className="px-3 py-1 bg-white/5 rounded-full border border-white/5 hover:bg-white/10 cursor-pointer transition-colors" onClick={() => setQuestion("Cost of living in London")}>🇬🇧 London Living Cost</span>
-                <span className="px-3 py-1 bg-white/5 rounded-full border border-white/5 hover:bg-white/10 cursor-pointer transition-colors" onClick={() => setQuestion("Scholarships in Canada")}>🇨🇦 Canada Scholarships</span>
+                <form onSubmit={handleSubmit} className="relative mt-8">
+                  <input
+                    type="text"
+                    value={question}
+                    onChange={(e) => setQuestion(e.target.value)}
+                    placeholder="Ask anything about studying abroad..."
+                    className="w-full bg-black/60 border border-white/10 rounded-2xl py-4 pl-6 pr-32 text-base md:text-lg text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-primary/40"
+                    autoFocus
+                  />
+                  <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={startListening}
+                      className={`p-2 rounded-lg transition-colors ${
+                        isListening
+                          ? "bg-red-500/20 text-red-400 hover:bg-red-500/30"
+                          : "bg-white/10 hover:bg-white/20 text-white/80"
+                      }`}
+                      title="Voice Input"
+                    >
+                      {isListening ? <MicOff size={18} /> : <Mic size={18} />}
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={!question.trim() || creating}
+                      className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2 text-sm text-white/90 hover:bg-white/20 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                    >
+                      Send <Send size={16} />
+                    </button>
+                  </div>
+                </form>
+
+                <div className="mt-6 flex flex-wrap gap-2 text-sm text-white/60 justify-center">
+                  <button
+                    className="px-3 py-1.5 bg-white/5 rounded-full border border-white/10 hover:bg-white/10 transition-colors"
+                    onClick={() => setQuestion("Top universities in USA for CS")}
+                  >
+                    USA CS programs
+                  </button>
+                  <button
+                    className="px-3 py-1.5 bg-white/5 rounded-full border border-white/10 hover:bg-white/10 transition-colors"
+                    onClick={() => setQuestion("Cost of living in London")}
+                  >
+                    London living cost
+                  </button>
+                  <button
+                    className="px-3 py-1.5 bg-white/5 rounded-full border border-white/10 hover:bg-white/10 transition-colors"
+                    onClick={() => setQuestion("Scholarships in Canada")}
+                  >
+                    Canada scholarships
+                  </button>
+                </div>
+              </div>
             </div>
           </>
         )}
@@ -189,7 +213,13 @@ function ChatContent() {
 
 export default function ChatIndexPage() {
   return (
-    <Suspense fallback={<div className="flex h-screen items-center justify-center bg-[#0b0b0b] text-white"><Loader2 className="w-10 h-10 animate-spin text-primary" /></div>}>
+    <Suspense
+      fallback={
+        <div className="flex h-screen items-center justify-center bg-[#0b0b0b] text-white">
+          <Loader2 className="w-10 h-10 animate-spin text-primary" />
+        </div>
+      }
+    >
       <ChatContent />
     </Suspense>
   );

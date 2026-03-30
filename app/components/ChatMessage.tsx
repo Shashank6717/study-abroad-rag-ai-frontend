@@ -11,6 +11,7 @@ interface ChatMessageProps {
 export default function ChatMessage({ role, content, animate = false }: ChatMessageProps) {
   const isAssistant = role === "assistant";
   const [displayedContent, setDisplayedContent] = useState(animate ? "" : content);
+  const isTyping = animate && displayedContent.length < content.length;
 
   useEffect(() => {
     if (!animate) {
@@ -31,20 +32,18 @@ export default function ChatMessage({ role, content, animate = false }: ChatMess
   }, [content, animate]);
 
   return (
-    <div
-      className={`flex w-full ${isAssistant ? "justify-start" : "justify-end"}`}
-    >
+    <div className={`flex w-full ${isAssistant ? "justify-start" : "justify-end"}`}>
       <div
-        className={`flex gap-4 p-4 rounded-xl max-w-[80%] ${
+        className={`flex gap-4 p-4 rounded-2xl max-w-[82%] border ${
           isAssistant
-            ? "bg-white/5 flex-row"
-            : "bg-primary/10 flex-row-reverse text-right"
+            ? "bg-white/[0.04] border-white/10 flex-row shadow-[0_20px_50px_-40px_rgba(0,0,0,0.8)]"
+            : "bg-white/[0.06] border-white/15 flex-row-reverse text-right"
         }`}
       >
         <div
           className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
             isAssistant
-              ? "bg-primary/10 text-primary"
+              ? "bg-primary/15 text-primary"
               : "bg-white/10 text-white"
           }`}
         >
@@ -52,7 +51,7 @@ export default function ChatMessage({ role, content, animate = false }: ChatMess
         </div>
 
         <div className="flex-1 space-y-2 overflow-hidden">
-          <div className="font-medium text-sm text-muted-foreground">
+          <div className="font-medium text-xs uppercase tracking-[0.18em] text-white/40">
             {isAssistant ? "StudyAbroad AI" : "You"}
           </div>
           <div className={`text-gray-200 leading-relaxed ${!isAssistant ? "text-right" : "text-left"}`}>
@@ -161,6 +160,9 @@ export default function ChatMessage({ role, content, animate = false }: ChatMess
             >
               {displayedContent}
             </ReactMarkdown>
+            {isTyping && (
+              <span className="inline-block w-2 h-4 ml-1 align-middle bg-white/70 animate-pulse rounded-sm" />
+            )}
           </div>
         </div>
       </div>

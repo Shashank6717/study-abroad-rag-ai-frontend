@@ -24,9 +24,9 @@ export default function ChatWindow({ messages, loading }: ChatWindowProps) {
     <div className="flex-1 overflow-y-auto p-4 md:p-8 space-y-6 scroll-smooth custom-scrollbar">
       <div className="max-w-3xl mx-auto space-y-6">
         {messages.length === 0 && !loading && (
-            <div className="flex flex-col items-center justify-center h-[50vh] text-muted-foreground">
-                <p>Start a conversation...</p>
-            </div>
+          <div className="flex flex-col items-center justify-center h-[50vh] text-white/40">
+            <p>Start a conversation...</p>
+          </div>
         )}
         
         {messages.map((msg: any, index) => (
@@ -39,14 +39,9 @@ export default function ChatWindow({ messages, loading }: ChatWindowProps) {
         ))}
         
         {loading && (
-          <div className="flex items-center gap-3 p-4 rounded-xl bg-white/5 max-w-max animate-pulse">
+          <div className="flex items-center gap-3 px-4 py-3 rounded-2xl border border-white/10 bg-white/[0.04] max-w-max">
             <Loader2 className="animate-spin w-4 h-4 text-primary" />
-           <ShinyText 
-  text="Thinking..." 
-  disabled={false} 
-  speed={3} 
-  className='custom-class' 
-/>
+            <ShinyText text="Thinking..." disabled={false} speed={3} className="text-sm text-white/60" />
           </div>
         )}
         <div ref={messagesEndRef} className="h-4" /> {/* Spacer for bottom scrolling */}

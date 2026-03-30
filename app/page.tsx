@@ -1,7 +1,6 @@
-import { Navbar } from "@/app/components/layout/Navbar";
+﻿import { Navbar } from "@/app/components/layout/Navbar";
 import { Hero } from "@/app/components/home/Hero";
 import { Features } from "@/app/components/home/Features";
-import RotatingText from "../components/RotatingText"
 
 export default function Home() {
   return (
@@ -9,10 +8,9 @@ export default function Home() {
       <Navbar />
       <Hero />
       <Features />
-      
-      <footer className="py-10 text-center text-default-400 text-sm border-t border-default-100">
-        
-        <p>© 2025 StudyAbroadAI. Built with RAG & ❤️.</p>
+
+      <footer className="py-10 text-center text-sm border-t border-white/10 bg-black text-white/60">
+        <p>(c) 2026 StudyAbroadAI. Built with RAG and care.</p>
       </footer>
     </main>
   );
